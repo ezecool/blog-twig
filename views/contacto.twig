@@ -1,0 +1,25 @@
+
+{% extends "layout.twig" %}
+
+{% block title %}
+  {{ title }}
+{% endblock title %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    <form method="post" action="contacto.php">
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre"><br><br>
+
+        <label>Mensaje:</label><br>
+        <textarea name="mensaje"></textarea><br><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if nombre %}
+        <p>Gracias {{ nombre }}, recibimos tu mensaje:</p>
+        <blockquote>{{ mensaje }}</blockquote>
+    {% endif %}
+
+{% endblock content %}
